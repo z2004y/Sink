@@ -1,27 +1,13 @@
 {
   "layouts": {
-    "footer": {
-      "social": {
-        "email": "Email",
-        "telegram": "Telegram",
-        "blog": "Blog",
-        "twitter": "Twitter",
-        "mastodon": "Mastodon",
-        "github": "GitHub"
-      }
-    },
     "header": {
-      "select_language": "Escolher idioma",
-      "toggle_menu_aria_label": "Abrir ou fechar o menu"
+      "select_language": "Escolher idioma"
     },
     "links": {
       "documentation": "Documentação",
-      "api_reference": "Referência da API",
-      "documentation_aria_label": "Abrir a documentação do Sink (abre num novo separador)",
-      "resources_aria_label": "Recursos",
       "skip_to_content": "Ir para o conteúdo principal",
       "home_aria_label": "Início",
-      "github_aria_label": "Sink no GitHub"
+      "dashboard_aria_label": "Painel"
     }
   },
   "nav": {
@@ -37,10 +23,8 @@
     "settings": "Definições",
     "import": "Importar",
     "export": "Exportar",
-    "coffee": "Paga-me um café",
     "github": "GitHub",
     "releases": "Versões",
-    "stars": "Estrelas",
-    "update": "Nova versão {version} disponível (atual: {current})"
+    "stars": "Estrelas"
   }
 }

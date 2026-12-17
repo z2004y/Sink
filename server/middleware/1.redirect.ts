@@ -74,12 +74,7 @@ export default eventHandler(async (event) => {
   const { linkCacheTtl, caseSensitive, redirectWithQuery, redirectStatusCode, redirectNoStore, disableOg } = useRuntimeConfig(event)
   const runtimeConfig = useRuntimeConfig(event)
   const { linkProxyEnabled } = runtimeConfig.public
-  // runtimeConfig.homeURL reads the deprecated NUXT_HOME_URL at runtime.
-  const homeURL = runtimeConfig.public.homeURL || runtimeConfig.homeURL
   const { cloudflare } = event.context
-
-  if (event.path === '/' && homeURL)
-    return sendRedirect(event, homeURL)
 
   const { notFoundRedirect } = useRuntimeConfig(event)
   // Bypass redirect check for notFoundRedirect path to prevent infinite loop

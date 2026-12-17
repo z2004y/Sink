@@ -43,7 +43,7 @@ pnpm test --run -t 'creates new link'     # tests matching a name
 
 ## Architecture and data flow
 
-- `app/` is a client-only Nuxt 4 UI (`ssr: false`); `/` and `/dashboard/**` are prerendered, and `/dashboard` redirects to `/dashboard/links`. `server/` is the Nitro backend using the `cloudflare-module` preset outside Cloudflare Pages.
+- `app/` is a client-only Nuxt 4 UI (`ssr: false`) with no marketing homepage: `/` redirects to `/dashboard` via `routeRules`, and `/dashboard` redirects to `/dashboard/links`. `server/` is the Nitro backend using the `cloudflare-module` preset outside Cloudflare Pages.
 - `shared/` owns schemas, cross-runtime utilities, and shared types. Prefer `#shared/...`; `app/types/index.ts` only re-exports selected shared types for UI use. Never import `app/**` from `server/**`; move cross-runtime code to `shared/**` instead.
 - Use `useAPI()` for authenticated internal APIs, mutations, polling, searches, and abortable user flows. Reserve Nuxt `useFetch` for read-only data where AsyncData caching, deduplication, or shared state provides a concrete benefit.
 - D1 is the authoritative link store. KV is a write-through read cache and the temporary source for pre-D1 links until D1 records a completed KV-to-D1 migration run. Route link persistence through `server/utils/link-store.ts`; direct KV-only writes can lose authoritative data.
@@ -74,4 +74,4 @@ pnpm db:migrate:remote   # mutates the configured remote D1 database
 ## Generated artifacts
 
 - `pnpm install` regenerates ignored `public/world.json` via `build:map`.
-- `pnpm build` regenerates `public/sphere.bin` through its prebuild hook. `build:colo` and `build:testimonials` generate `public/colos.json` and `app/data/testimonials.json`; the testimonial task is network-dependent and randomizes order.
+- `pnpm build` regenerates `public/sphere.bin` through its prebuild hook. `build:colo` generates `public/colos.json`.

@@ -24,8 +24,6 @@ export default defineNuxtConfig({
     linkCacheTtl: 60,
     redirectWithQuery: false,
     redirectNoStore: false,
-    // Deprecated NUXT_HOME_URL alias; kept so pre-public deployments keep redirecting `/`.
-    homeURL: '',
     cfAccountId: '',
     cfApiToken: '',
     dataset: 'sink',
@@ -48,12 +46,14 @@ export default defineNuxtConfig({
       slugDefaultLength: '6',
       kvBatchLimit: '50',
       maxUrlLength: '16384',
-      homeURL: process.env.NUXT_HOME_URL || '',
       domains: '',
       linkProxyEnabled: false,
     },
   },
   routeRules: {
+    '/': {
+      redirect: '/dashboard',
+    },
     '/dashboard': {
       redirect: '/dashboard/links',
     },
@@ -94,7 +94,7 @@ export default defineNuxtConfig({
       production: 'runtime',
       meta: {
         title: 'Sink API',
-        description: 'A Simple / Speedy / Secure Link Shortener with Analytics, 100% run on Cloudflare.\n\n[Return to this Sink instance](/) · [Read the documentation](https://docs.sink.cool)',
+        description: 'A Simple / Speedy / Secure Link Shortener with Analytics, 100% run on Cloudflare.',
       },
       route: '/_docs/openapi.json',
       ui: {

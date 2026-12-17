@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import 'vue-sonner/style.css'
 
-const { title, description, image } = useAppConfig()
-const route = useRoute()
+const { title, description } = useAppConfig()
 const localeHead = useLocaleHead()
 const colorMode = useColorMode()
 
@@ -13,10 +12,8 @@ useSeoMeta({
   ogTitle: title,
   ogSiteName: title,
   ogDescription: description,
-  ogImage: image,
   twitterTitle: title,
   twitterDescription: description,
-  twitterImage: image,
   twitterCard: 'summary_large_image',
 })
 
@@ -33,10 +30,6 @@ useHead(() => ({
     },
   ],
   link: [
-    {
-      rel: 'canonical',
-      href: computed(() => `https://sink.cool${route.path}`),
-    },
     {
       rel: 'icon',
       type: 'image/png',

@@ -117,4 +117,4 @@ Set `NUXT_OUTBOUND_TRUSTED_ORIGINS` to comma-separated trusted origins such as `
 
 ## Site-wide redirect options
 
-You can change the default redirect code (default `301`), ask browsers not to cache redirects, redirect the homepage (`NUXT_PUBLIC_HOME_URL`), and redirect unknown short codes (`NUXT_NOT_FOUND_REDIRECT`, always **302**). See [configuration](/configuration/#advanced-defaults).
+You can change the default redirect code (default `301`), ask browsers not to cache redirects, and redirect unknown short codes (`NUXT_NOT_FOUND_REDIRECT`, always **302**). The root path `/` always sends visitors to the dashboard. See [configuration](/configuration/#advanced-defaults).
