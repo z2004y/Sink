@@ -20,11 +20,6 @@
   "sidebar": {
     "subtitle": "縮網址服務",
     "platform": "平台",
-    "settings": "設定",
-    "import": "匯入",
-    "export": "匯出",
-    "github": "GitHub",
-    "releases": "版本發佈",
-    "stars": "Stars"
+    "settings": "設定"
   }
 }

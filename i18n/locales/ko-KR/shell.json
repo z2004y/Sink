@@ -20,11 +20,6 @@
   "sidebar": {
     "subtitle": "링크 단축기",
     "platform": "플랫폼",
-    "settings": "설정",
-    "import": "가져오기",
-    "export": "내보내기",
-    "github": "GitHub",
-    "releases": "릴리스",
-    "stars": "스타"
+    "settings": "설정"
   }
 }

@@ -52,7 +52,7 @@ export default defineNuxtConfig({
   },
   routeRules: {
     '/': {
-      redirect: '/dashboard',
+      redirect: '/dashboard/links',
     },
     '/dashboard': {
       redirect: '/dashboard/links',

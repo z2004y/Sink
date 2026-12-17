@@ -20,11 +20,6 @@
   "sidebar": {
     "subtitle": "Rút gọn liên kết",
     "platform": "Nền tảng",
-    "settings": "Cài đặt",
-    "import": "Nhập",
-    "export": "Xuất",
-    "github": "GitHub",
-    "releases": "Bản phát hành",
-    "stars": "Stars"
+    "settings": "Cài đặt"
   }
 }

@@ -20,11 +20,6 @@
   "sidebar": {
     "subtitle": "短链接服务",
     "platform": "平台",
-    "settings": "设置",
-    "import": "导入",
-    "export": "导出",
-    "github": "GitHub",
-    "releases": "版本发布",
-    "stars": "Stars"
+    "settings": "设置"
   }
 }

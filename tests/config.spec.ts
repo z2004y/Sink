@@ -19,7 +19,7 @@ describe('public runtime config overrides', () => {
 
     const home = await fetch('/', { redirect: 'manual' })
     expect(home.status).toBe(307)
-    expect(home.headers.get('location')).toBe('/dashboard')
+    expect(home.headers.get('location')).toBe('/dashboard/links')
 
     // The flag only governs request-time delivery; writes always store it.
     const slug = `cfg-default-${crypto.randomUUID()}`

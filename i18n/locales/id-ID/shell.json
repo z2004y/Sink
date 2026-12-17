@@ -20,11 +20,6 @@
   "sidebar": {
     "subtitle": "Pemendek Tautan",
     "platform": "Platform",
-    "settings": "Pengaturan",
-    "import": "Impor",
-    "export": "Ekspor",
-    "github": "GitHub",
-    "releases": "Rilis",
-    "stars": "Bintang"
+    "settings": "Pengaturan"
   }
 }

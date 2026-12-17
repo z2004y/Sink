@@ -20,11 +20,6 @@
   "sidebar": {
     "subtitle": "Encurtador de links",
     "platform": "Plataforma",
-    "settings": "Configurações",
-    "import": "Importar",
-    "export": "Exportar",
-    "github": "GitHub",
-    "releases": "Versões",
-    "stars": "Estrelas"
+    "settings": "Configurações"
   }
 }

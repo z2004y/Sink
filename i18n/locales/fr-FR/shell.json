@@ -20,11 +20,6 @@
   "sidebar": {
     "subtitle": "Raccourcisseur de liens",
     "platform": "Plateforme",
-    "settings": "Paramètres",
-    "import": "Importer",
-    "export": "Exporter",
-    "github": "GitHub",
-    "releases": "Versions",
-    "stars": "Stars"
+    "settings": "Paramètres"
   }
 }
