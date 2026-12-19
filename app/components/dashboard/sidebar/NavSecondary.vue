@@ -7,9 +7,12 @@ const colorMode = useColorMode()
 const { setLocale, locales } = useI18n()
 const { isMobile, state } = useSidebar()
 
+// Keep the three utility icons grouped instead of stretching across the whole
+// sidebar width; the group is centred in both the expanded sidebar and the
+// mobile drawer, and in the collapsed icon rail they stack with the same gap.
 const secondaryMenuClass = computed(() => isMobile.value || state.value === 'expanded'
-  ? 'flex-row items-center justify-between'
-  : 'items-center')
+  ? 'flex-row items-center justify-center gap-2'
+  : 'items-center gap-2')
 </script>
 
 <template>
