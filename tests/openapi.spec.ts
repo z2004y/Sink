@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { fetch } from './utils'
+import { fetch, fetchWithAuth } from './utils'
 
 type JsonObject = Record<string, any>
 
 async function getOpenApiSpec(): Promise<JsonObject> {
-  const response = await fetch('/_docs/openapi.json')
+  const response = await fetchWithAuth('/_docs/openapi.json')
   expect(response.status).toBe(200)
   const spec = await response.json() as JsonObject
   expect(spec.openapi).toBe('3.1.0')
@@ -22,6 +22,11 @@ function jsonBodySchema(spec: JsonObject, path: string, method: string) {
 }
 
 describe('/_docs/openapi.json', () => {
+  it('requires authentication', async () => {
+    const response = await fetch('/_docs/openapi.json')
+    expect(response.status).toBe(401)
+  })
+
   it('injects request body schemas into the link routes', async () => {
     const spec = await getOpenApiSpec()
 

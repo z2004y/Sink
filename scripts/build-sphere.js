@@ -10,7 +10,9 @@ import { createOctahedronSphere } from '../app/composables/globe/sphere.ts'
  * [body] Float32Array | Float32Array | Uint16Array
  */
 function main() {
-  const { position, texcoord, indices } = createOctahedronSphere(6)
+  // 5 subdivisions (4163 vertices, ~129 KB) keeps the sphere silhouette smooth at
+  // globe scale while being a quarter of the 6-subdivision payload.
+  const { position, texcoord, indices } = createOctahedronSphere(5)
 
   const posBytes = position.byteLength
   const texBytes = texcoord.byteLength

@@ -14,7 +14,6 @@ export const ImportDataSchema = z.union([ImportObjectSchema, ImportArraySchema])
   .transform(data => Array.isArray(data) ? { version: '1.0', links: data } : data)
 
 export type ImportData = z.infer<typeof ImportDataSchema>
-export type ImportLink = z.infer<typeof ImportLinkSchema>
 
 export interface ImportResultItem {
   index: number

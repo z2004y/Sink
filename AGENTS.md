@@ -13,7 +13,7 @@
 - After changing design tokens or `DESIGN.md`, run `npx @google/design.md lint DESIGN.md` and resolve all errors.
 - Nuxt and server utilities are auto-imported. Follow nearby code before adding explicit imports for framework globals.
 - Use `@lucide/vue` for Lucide icons; do not add `lucide-vue-next`.
-- Application forms must live in dedicated `*Form.vue` components and should prefer `@tanstack/vue-form`. Generated components under `app/components/ui/form/**` may use `vee-validate` internally.
+- Application forms must live in dedicated `*Form.vue` components and should prefer `@tanstack/vue-form`.
 - Business dialogs must live in dedicated `*Dialog.vue` or `*Modal.vue` components; use `AlertDialog` for confirmations and `ResponsiveModal` for task content that adapts between dialog and drawer, and do not inline these implementations in unrelated components.
 - Locale messages live in `i18n/locales/<locale>/*.json` and are loaded through the module list in `i18n/i18n.ts`. Organize feature messages by their owning product domain; do not introduce cross-cutting `ux`, `ui`, or `messages` namespaces at the top level or across product domains.
 - Keep every locale directory aligned on module files, translation keys, and interpolation placeholders. When moving a key or changing the module list, update every locale and all application references in the same change.
@@ -48,7 +48,7 @@ pnpm test --run -t 'creates new link'     # tests matching a name
 - Use `useAPI()` for authenticated internal APIs, mutations, polling, searches, and abortable user flows. Reserve Nuxt `useFetch` for read-only data where AsyncData caching, deduplication, or shared state provides a concrete benefit.
 - D1 is the authoritative link store. KV is a write-through read cache and the temporary source for pre-D1 links until D1 records a completed KV-to-D1 migration run. Route link persistence through `server/utils/link-store.ts`; direct KV-only writes can lose authoritative data.
 - Link validation has separate create, edit, import, stored, and legacy-KV contracts in `shared/schemas/link.ts`. Do not merge them or remove legacy KV parsing without explicit confirmation that every deployed instance has completed KV-to-D1 migration.
-- `server/middleware/1.redirect.ts` intentionally runs before `2.auth.ts`: public short-link resolution happens first, while every `/api/**` request is authenticated by site token or allowed Cloudflare Access identity.
+- `server/middleware/1.redirect.ts` intentionally runs before `2.auth.ts`: public short-link resolution happens first, while every `/api/**` and `/_docs/**` request is authenticated by site token or allowed Cloudflare Access identity.
 - Cloudflare bindings are declared in `wrangler.jsonc`: `DB`, `KV`, `ANALYTICS`, `ANALYTICS_SQL`, `AI`, `R2`, and `ASSETS`. Regenerate the ignored `worker-configuration.d.ts` with `pnpm gen:types` after changing bindings.
 - The realtime dashboard is intentionally pseudo-live: it polls analytics every 10 seconds, then replays the initial and newly discovered access events through a bounded client-side queue at roughly one event per second. Pausing stops polling, queue replay, and WebGL motion; it is not an SSE or WebSocket stream.
 
@@ -74,4 +74,4 @@ pnpm db:migrate:remote   # mutates the configured remote D1 database
 ## Generated artifacts
 
 - `pnpm install` regenerates ignored `public/world.json` via `build:map`.
-- `pnpm build` regenerates `public/sphere.bin` through its prebuild hook. `build:colo` generates `public/colos.json`.
+- `pnpm build` regenerates `public/sphere.bin` through its prebuild hook. `build:colo` generates `public/colos.json`, `build:countries` re-rounds the committed `public/countries.geojson` to 0.01 degrees (idempotent).

@@ -44,7 +44,7 @@
 ![shadcn/ui](https://img.shields.io/badge/shadcn/ui-000000?style=flat&logo=shadcnui&logoColor=white)
 ![License](https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat)
 
-![Hero](./public/image.png)
+![Dashboard](./docs/images/dashboard.png)
 
 ---
 

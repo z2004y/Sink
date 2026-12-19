@@ -10,6 +10,9 @@ export default withNuxt(antfu(
       'app/components/ui/**',
       'app/data/**',
       'public/*.json',
+      // Symlink to AGENTS.md; Windows checkouts materialize it as a one-line text
+      // file, which the markdown formatter rejects.
+      'CLAUDE.md',
     ],
     rules: {
       '@typescript-eslint/ban-ts-comment': 'off',

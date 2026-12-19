@@ -8,13 +8,7 @@ const colorMode = useColorMode()
 useSeoMeta({
   title: `${title} - Link Shortener with Analytics`,
   description,
-  ogType: 'website',
-  ogTitle: title,
-  ogSiteName: title,
-  ogDescription: description,
-  twitterTitle: title,
-  twitterDescription: description,
-  twitterCard: 'summary_large_image',
+  robots: 'noindex, nofollow',
 })
 
 useHead(() => ({

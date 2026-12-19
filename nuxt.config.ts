@@ -64,7 +64,9 @@ export default defineNuxtConfig({
       headers: { 'X-Robots-Tag': 'noindex, follow' },
     },
     '/sphere.bin': {
-      headers: { 'Cache-Control': 'public, max-age=0, must-revalidate' },
+      // The loader reads the vertex counts from the file header, so a stale copy
+      // still renders; a day of caching avoids revalidating on every visit.
+      headers: { 'Cache-Control': 'public, max-age=86400' },
     },
     '/*.json': {
       headers: { 'Cache-Control': 'public, max-age=2592000, immutable' },
@@ -89,7 +91,6 @@ export default defineNuxtConfig({
     experimental: {
       openAPI: true,
     },
-    timing: true,
     openAPI: {
       production: 'runtime',
       meta: {
@@ -154,7 +155,6 @@ export default defineNuxtConfig({
     detectBrowserLanguage: {
       useCookie: true,
       cookieKey: 'sink_i18n_redirected',
-      redirectOn: 'root',
     },
     baseUrl: '/',
     defaultLocale: 'en-US',

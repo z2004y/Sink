@@ -1,9 +1,10 @@
 import { timingSafeEqual } from 'node:crypto'
 
 const ADMIN_ONLY_ROUTES = /^\/api\/(?:backup|link\/migration\/run|link\/owner|link\/owners)\/?$/
+const PROTECTED_PREFIXES = ['/api/', '/_docs/']
 
 export default eventHandler(async (event) => {
-  if (!event.path.startsWith('/api/'))
+  if (!PROTECTED_PREFIXES.some(prefix => event.path.startsWith(prefix)))
     return
 
   const token = getHeader(event, 'Authorization')?.replace(/^Bearer\s+/, '')
