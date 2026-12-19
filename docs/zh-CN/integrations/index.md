@@ -1,23 +1,23 @@
 ---
 title: 集成
-description: 通过内置 MCP Server 将 Sink 连接到 AI 编码工具，以及浏览器扩展、Raycast、Apple 快捷指令和 iOS。
+description: 通过内置 MCP Server 将 Zink 连接到 AI 编码工具，以及浏览器扩展、Raycast、Apple 快捷指令和 iOS。
 ---
 
 # 集成
 
-Sink 提供已认证的 REST API 和自动生成的 OpenAPI 文档，便于自动化操作。以下项目和示例提供了便捷的入口；使用前请检查第三方代码及其凭据处理方式。
+Zink 提供已认证的 REST API 和自动生成的 OpenAPI 文档，便于自动化操作。以下项目和示例提供了便捷的入口；使用前请检查第三方代码及其凭据处理方式。
 
 ## AI Skills
 
 使用以下命令安装仓库的 AI Skills 包：
 
 ```sh
-npx skills add miantiao-me/sink
+npx skills add z2004y/Sink
 ```
 
 ## MCP Server
 
-Sink 在 `POST /api/mcp` 提供 Model Context Protocol 端点。它基于官方 [`@modelcontextprotocol/server`](https://www.npmjs.com/package/@modelcontextprotocol/server) SDK v2 入口：新协议客户端走逐请求传输，2025 版旧客户端走无状态兼容回退（JSON 响应），均无需额外配置即可使用。
+Zink 在 `POST /api/mcp` 提供 Model Context Protocol 端点。它基于官方 [`@modelcontextprotocol/server`](https://www.npmjs.com/package/@modelcontextprotocol/server) SDK v2 入口：新协议客户端走逐请求传输，2025 版旧客户端走无状态兼容回退（JSON 响应），均无需额外配置即可使用。
 
 该端点使用与 REST API 相同的 Bearer 令牌进行认证，无需单独的凭据。详见 [API 身份认证](/zh-CN/api/#身份认证)。
 
@@ -93,7 +93,7 @@ claude mcp add --transport http sink https://your-domain/api/mcp --header "Autho
 - [Sink Tool 浏览器扩展](https://github.com/zhuzhuyule/sink-extension)
 - [Sink Quick Shorten for Chrome](https://chromewebstore.google.com/detail/sink-quick-shorten/emlojomjpenjgkaphajcokijobpkejih)
 - [Raycast-Sink](https://github.com/foru17/raycast-sink)
-- [Sink Apple 快捷指令](https://s.search1api.com/sink001)
+- [Zink Apple 快捷指令](https://s.search1api.com/sink001)
 - [Sink Link Shortener (iOS)](https://apps.apple.com/us/app/sink-link-shortener/id6824786849)
 
-这些集成可能独立于 Sink 核心仓库维护。请通过实例的 [OpenAPI 参考](/zh-CN/api/)确认其与你部署的 API 版本兼容。
+这些集成可能独立于 Zink 核心仓库维护。请通过实例的 [OpenAPI 参考](/zh-CN/api/)确认其与你部署的 API 版本兼容。

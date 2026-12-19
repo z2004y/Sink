@@ -1,6 +1,6 @@
 ---
 title: Configuration Reference
-description: Every supported Sink environment variable — what it does, where to set it, and when you need it.
+description: Every supported Zink environment variable — what it does, where to set it, and when you need it.
 ---
 
 # Configuration Reference
@@ -31,7 +31,7 @@ Names starting with `DEPLOY_*` are only for connecting resources during deploy. 
 
 ## Cloudflare bindings
 
-A **binding** connects a Cloudflare product to Sink under a fixed name.
+A **binding** connects a Cloudflare product to Zink under a fixed name.
 
 | Binding         | Required?   | Description                                                                                                         |
 | --------------- | ----------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -50,7 +50,7 @@ Analytics is optional. Without it, short links and the dashboard still work; cha
 ::: warning `NUXT_SITE_TOKEN`
 Set this yourself. It is the **dashboard login password** and the **API password**. At least 8 characters without whitespace; longer is better. Keep it stable.
 
-If you leave it empty, Sink may invent a random password at build time that can change on the next deploy.
+If you leave it empty, Zink may invent a random password at build time that can change on the next deploy.
 :::
 
 | Variable                 | When             | Where                                | Purpose                                   |

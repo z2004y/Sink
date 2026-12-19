@@ -1,10 +1,10 @@
 ---
 layout: home
-title: Sink 文档
+title: Zink 文档
 description: 简洁、快速、安全、无服务器的短链接与访问分析应用，完全运行在 Cloudflare 上。
 
 hero:
-  name: Sink
+  name: Zink
   text: 简洁 / 快速 / 安全
   tagline: 简洁、快速、安全、无服务器的短链接与访问分析应用，完全运行在 Cloudflare 上。
   actions:

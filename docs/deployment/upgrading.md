@@ -1,9 +1,9 @@
 ---
-title: Upgrading Sink
-description: Upgrade Sink by syncing your GitHub fork and redeploying.
+title: Upgrading Zink
+description: Upgrade Zink by syncing your GitHub fork and redeploying.
 ---
 
-# Upgrading Sink
+# Upgrading Zink
 
 ## Before you upgrade
 
@@ -19,7 +19,7 @@ description: Upgrade Sink by syncing your GitHub fork and redeploying.
 
 ## Upgrading a very old install (links only in KV)
 
-If your instance stored links only in KV (older Sink versions), keep that KV data and follow [storage setup / migration](/storage/kv-to-d1).
+If your instance stored links only in KV (older Zink versions), keep that KV data and follow [storage setup / migration](/storage/kv-to-d1).
 
 ## After upgrade — quick check
 

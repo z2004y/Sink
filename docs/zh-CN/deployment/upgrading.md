@@ -1,9 +1,9 @@
 ---
-title: 升级 Sink
-description: 通过同步 GitHub Fork 并重新部署来升级 Sink。
+title: 升级 Zink
+description: 通过同步 GitHub Fork 并重新部署来升级 Zink。
 ---
 
-# 升级 Sink
+# 升级 Zink
 
 ## 升级前
 

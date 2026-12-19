@@ -8,7 +8,7 @@ const { setLocale, locales } = useI18n()
 const { isMobile, state } = useSidebar()
 
 const secondaryMenuClass = computed(() => isMobile.value || state.value === 'expanded'
-  ? 'flex-row items-center'
+  ? 'flex-row items-center justify-between'
   : 'items-center')
 </script>
 
@@ -33,7 +33,7 @@ const secondaryMenuClass = computed(() => isMobile.value || state.value === 'exp
           </SidebarMenuButton>
         </SidebarMenuItem>
 
-        <SidebarMenuItem :class="{ 'ml-auto': isMobile || state === 'expanded' }">
+        <SidebarMenuItem>
           <DropdownMenu>
             <DropdownMenuTrigger as-child>
               <SidebarMenuButton

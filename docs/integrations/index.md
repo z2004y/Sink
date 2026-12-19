@@ -1,23 +1,23 @@
 ---
 title: Integrations
-description: Connect Sink to AI coding tools through its built-in MCP server, plus browser extensions, Raycast, Apple Shortcuts, and iOS.
+description: Connect Zink to AI coding tools through its built-in MCP server, plus browser extensions, Raycast, Apple Shortcuts, and iOS.
 ---
 
 # Integrations
 
-Sink exposes an authenticated REST API and generated OpenAPI document for automation. The following projects and recipes provide convenient entry points; review third-party code and credential handling before use.
+Zink exposes an authenticated REST API and generated OpenAPI document for automation. The following projects and recipes provide convenient entry points; review third-party code and credential handling before use.
 
 ## AI Skills
 
 Install the repository's AI Skills package with:
 
 ```sh
-npx skills add miantiao-me/sink
+npx skills add z2004y/Sink
 ```
 
 ## MCP Server
 
-Sink serves a Model Context Protocol endpoint at `POST /api/mcp`. It uses the official [`@modelcontextprotocol/server`](https://www.npmjs.com/package/@modelcontextprotocol/server) SDK v2 entry point, serving modern clients over the per-request transport and 2025-era clients over the stateless fallback with JSON responses, so current MCP clients work without extra configuration and older protocol versions stay compatible through the SDK's own version negotiation.
+Zink serves a Model Context Protocol endpoint at `POST /api/mcp`. It uses the official [`@modelcontextprotocol/server`](https://www.npmjs.com/package/@modelcontextprotocol/server) SDK v2 entry point, serving modern clients over the per-request transport and 2025-era clients over the stateless fallback with JSON responses, so current MCP clients work without extra configuration and older protocol versions stay compatible through the SDK's own version negotiation.
 
 The endpoint authenticates with the same bearer token as the REST API, so no separate credential is needed. See [API authentication](/api/#authentication).
 
@@ -93,7 +93,7 @@ Use your own instance URL and site token. Restrict the exposed route set to the 
 - [Sink Tool browser extension](https://github.com/zhuzhuyule/sink-extension)
 - [Sink Quick Shorten for Chrome](https://chromewebstore.google.com/detail/sink-quick-shorten/emlojomjpenjgkaphajcokijobpkejih)
 - [Raycast-Sink](https://github.com/foru17/raycast-sink)
-- [Sink Apple Shortcuts](https://s.search1api.com/sink001)
+- [Zink Apple Shortcuts](https://s.search1api.com/sink001)
 - [Sink Link Shortener for iOS](https://apps.apple.com/us/app/sink-link-shortener/id6824786849)
 
-These integrations may be maintained independently of the core Sink repository. Confirm their compatibility with your deployed API version in your instance's [OpenAPI reference](/api/).
+These integrations may be maintained independently of the core Zink repository. Confirm their compatibility with your deployed API version in your instance's [OpenAPI reference](/api/).

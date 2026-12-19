@@ -1,19 +1,19 @@
 ---
 title: REST API
-description: OpenAPI docs, authentication, CORS, and endpoint index for Sink.
+description: OpenAPI docs, authentication, CORS, and endpoint index for Zink.
 ---
 
 # REST API
 
 ## Interactive docs
 
-Every Sink instance publishes API docs at:
+Every Zink instance publishes API docs at:
 
 - `https://your-domain/_docs/openapi.json` — machine-readable OpenAPI
 - `https://your-domain/_docs/scalar` — friendly UI
 - `https://your-domain/_docs/swagger` — classic Swagger UI
 
-Use your own domain. Public demo: [https://sink.cool/_docs/scalar](https://sink.cool/_docs/scalar).
+Use your own domain. The live reference at `/_docs/scalar` is protected by the same authentication as `/api/**`.
 
 ## Authentication
 

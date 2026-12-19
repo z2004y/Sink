@@ -5,7 +5,7 @@ description: 启用点击 Webhook，并了解其 HMAC 签名验证、投递行�
 
 # 点击 Webhook
 
-可选功能。有人点击短链接时，Sink 可以向你的 URL 发送一条 JSON 事件。在[配置参考](./)中设置 `NUXT_WEBHOOK_URL`（以及可选的 `NUXT_WEBHOOK_SECRET`）。
+可选功能。有人点击短链接时，Zink 可以向你的 URL 发送一条 JSON 事件。在[配置参考](./)中设置 `NUXT_WEBHOOK_URL`（以及可选的 `NUXT_WEBHOOK_SECRET`）。
 
 从访问分析中排除的机器人点击，这里也不会发送。
 

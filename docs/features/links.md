@@ -15,7 +15,7 @@ Tags are lowercased. Up to 10 tags per link, 1–32 characters each.
 
 ## Multiple domains
 
-You can attach multiple custom domains to the same Sink deployment in the Cloudflare Dashboard, then list them in `NUXT_PUBLIC_DOMAINS` (comma-separated, for example `go.example.com,s.example.com`).
+You can attach multiple custom domains to the same Zink deployment in the Cloudflare Dashboard, then list them in `NUXT_PUBLIC_DOMAINS` (comma-separated, for example `go.example.com,s.example.com`).
 
 - **Optional domain binding:** Leave a link's `domain` unset so it resolves on every attached domain, or assign a specific domain so requests on other hosts return 404 (or `NUXT_NOT_FOUND_REDIRECT`).
 - **Global unique slugs:** Short codes remain unique across the deployment, so links stay portable across domains without URL conflicts.
@@ -38,11 +38,11 @@ Passwords set in the dashboard/API are stored as PBKDF2 hashes. Exception: very 
 The `unsafe` flag controls the warning page:
 
 - Set it yourself to force the warning on or off
-- If safe browsing is configured and you leave `unsafe` unset, Sink checks the domain over secure DNS
+- If safe browsing is configured and you leave `unsafe` unset, Zink checks the domain over secure DNS
 - A blocked answer marks the link unsafe
 
 ::: tip Safe browsing fails open
-If the DNS check fails, Sink allows the link instead of blocking it.
+If the DNS check fails, Zink allows the link instead of blocking it.
 :::
 
 Visitors must confirm unsafe links without a password via `POST` with `confirm=true`. For password + unsafe, send both `x-link-password` and `x-link-confirm: true`.
@@ -55,11 +55,11 @@ Visitors must confirm unsafe links without a password via `POST` with `confirm=t
 
 ## Social previews (OpenGraph), bots, and cloaking
 
-Custom title, description, image, and favicon control how the link looks when shared on social apps or rendered by Sink (cloaked links, password prompts, and unsafe warning pages). With R2 configured you can upload preview images (JPEG/PNG/WebP/GIF, max 5 MB) and favicons (PNG/JPEG/WebP/ICO, max 1 MB).
+Custom title, description, image, and favicon control how the link looks when shared on social apps or rendered by Zink (cloaked links, password prompts, and unsafe warning pages). With R2 configured you can upload preview images (JPEG/PNG/WebP/GIF, max 5 MB) and favicons (PNG/JPEG/WebP/ICO, max 1 MB).
 
 Uploaded R2 images are stored under `images/<slug>/` and are **retained by default** when a link is edited, deleted, or abandoned in the form, so backups and external references are not broken unexpectedly. When deleting a link, you can opt in to delete all uploaded R2 images under that slug (`deleteAssets: true` in the API or the checkbox in the delete dialog).
 
-When a social bot visits a link that has preview fields, Sink returns a preview page instead of redirecting.
+When a social bot visits a link that has preview fields, Zink returns a preview page instead of redirecting.
 
 If you want to prevent social apps from unfurling preview cards or images when a short link is shared, set `NUXT_DISABLE_OG=true` globally or override **Social Preview (OpenGraph)** per link (`disableOg: true` / `false` in the API). When disabled, social preview bots receive a minimal `noindex` page without OpenGraph metadata or the destination URL, while regular browsers redirect normally.
 
@@ -71,7 +71,7 @@ Cloaking shows the target site inside the page while the address bar still shows
 
 When reverse proxy mode is enabled on a link, visiting `/:slug` makes the Cloudflare Worker fetch the destination URL and stream the response directly to the client without issuing HTTP 301/302 redirects.
 
-Sink intentionally uses a simple, single-request proxy model: it does not act as a full website proxy, does not assign separate domains or subdomains, and only forwards the single request made to the short code itself.
+Zink intentionally uses a simple, single-request proxy model: it does not act as a full website proxy, does not assign separate domains or subdomains, and only forwards the single request made to the short code itself.
 
 ### Suitable use cases
 
@@ -84,13 +84,13 @@ Sink intentionally uses a simple, single-request proxy model: it does not act as
 
 Reverse proxy mode is **not intended for standard multi-asset web pages**.
 
-Because proxying applies only to the single request to `/:slug`, Sink:
+Because proxying applies only to the single request to `/:slug`, Zink:
 
 - **Does not rewrite asset paths** inside HTML or CSS.
 - **Does not route subpaths** (requests to `/:slug/subpath` are not forwarded to the destination).
 - **Does not proxy runtime requests** such as dynamic `import()`, `fetch()`, or WebSockets.
 
-For example, if the destination page references `<script src="/assets/app.js">` or `<link rel="stylesheet" href="./style.css">`, the browser will request those files from your Sink domain (`https://sink.example/assets/app.js`), resulting in 404 errors, broken styles, and script failures. Only self-contained pages whose assets use absolute external URLs (such as CDN links) can render properly.
+For example, if the destination page references `<script src="/assets/app.js">` or `<link rel="stylesheet" href="./style.css">`, the browser will request those files from your Zink domain (`https://sink.example/assets/app.js`), resulting in 404 errors, broken styles, and script failures. Only self-contained pages whose assets use absolute external URLs (such as CDN links) can render properly.
 
 ### How to enable
 
@@ -107,7 +107,7 @@ Only administrators can enable or retain proxy mode. Every proxied response incl
 
 Set `NUXT_OUTBOUND_TRUSTED_ORIGINS` to comma-separated trusted origins such as `https://example.com`. Link checks and reverse proxies require an exact match on every hop and follow at most five redirects. The default list is empty.
 
-- **Request header filtering:** Client `cookie`, `host`, hop-by-hop headers, `content-length`, `cf-*`, `x-forwarded-*`, `x-real-ip`, and `x-link-*` headers are stripped; `authorization` and other custom headers are forwarded. Sink automatically populates `x-forwarded-for`, `x-forwarded-proto`, and `x-forwarded-host`.
+- **Request header filtering:** Client `cookie`, `host`, hop-by-hop headers, `content-length`, `cf-*`, `x-forwarded-*`, `x-real-ip`, and `x-link-*` headers are stripped; `authorization` and other custom headers are forwarded. Zink automatically populates `x-forwarded-for`, `x-forwarded-proto`, and `x-forwarded-host`.
 - **Response header filtering:** Upstream hop-by-hop headers and `set-cookie` headers are stripped. Responses always include `X-Content-Type-Options: nosniff`.
 - **Protected link isolation:** When a visitor confirms a password or unsafe warning form, the upstream request is made within the same request as a bodyless GET, ensuring submitted passwords are never sent upstream. API clients can stream request bodies (JSON or binary) directly by passing `x-link-password` and `x-link-confirm: true` headers. Responses for password-protected or unsafe links are always marked `Cache-Control: private, no-store`.
 

@@ -1,13 +1,13 @@
 ---
 title: Deploy on Cloudflare Workers
-description: Deploy Sink on Cloudflare Workers through Git integration.
+description: Deploy Zink on Cloudflare Workers through Git integration.
 ---
 
 # Deploy on Cloudflare Workers
 
-## 1. Fork Sink and create resources
+## 1. Fork Zink and create resources
 
-Create a [fork of the Sink repository](https://github.com/miantiao-me/Sink/fork). In the [Cloudflare dashboard](https://dash.cloudflare.com/), create:
+Create a [fork of the Zink repository](https://github.com/z2004y/Sink/fork). In the [Cloudflare dashboard](https://dash.cloudflare.com/), create:
 
 | Binding name | Product                  | Required?   | Description               |
 | ------------ | ------------------------ | ----------- | ------------------------- |
@@ -71,4 +71,4 @@ Start a build from `master` and wait until it finishes.
 Until storage setup finishes, creating links may fail with “storage not ready” (HTTP 423).
 :::
 
-Later upgrades: [Upgrading Sink](./upgrading).
+Later upgrades: [Upgrading Zink](./upgrading).

@@ -1,13 +1,13 @@
 ---
 title: 部署到 Cloudflare Workers
-description: 通过 Git 集成将 Sink 部署到 Cloudflare Workers。
+description: 通过 Git 集成将 Zink 部署到 Cloudflare Workers。
 ---
 
 # 部署到 Cloudflare Workers
 
-## 1. Fork Sink 并创建资源
+## 1. Fork Zink 并创建资源
 
-[Fork Sink 仓库](https://github.com/miantiao-me/Sink/fork)。在 [Cloudflare 仪表盘](https://dash.cloudflare.com/) 中创建：
+[Fork Zink 仓库](https://github.com/z2004y/Sink/fork)。在 [Cloudflare 仪表盘](https://dash.cloudflare.com/) 中创建：
 
 | 绑定名称    | 产品                    | 是否必需 | 说明           |
 | ----------- | ----------------------- | -------- | -------------- |
@@ -71,4 +71,4 @@ description: 通过 Git 集成将 Sink 部署到 Cloudflare Workers。
 存储初始化完成前，创建链接可能失败，并提示「存储未就绪」（HTTP 423）。
 :::
 
-后续升级见[升级 Sink](./upgrading)。
+后续升级见[升级 Zink](./upgrading)。

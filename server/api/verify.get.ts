@@ -36,7 +36,7 @@ export default eventHandler((event) => {
   const { cfAccessTeamDomain, cfAccessAud, disableOg, redirectWithQuery } = useRuntimeConfig(event)
 
   return {
-    name: 'Sink',
+    name: 'Zink',
     url: getRequestURL(event).origin,
     authMethod,
     userID,

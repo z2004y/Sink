@@ -1,10 +1,10 @@
 ---
 layout: home
-title: Sink Documentation
+title: Zink Documentation
 description: A Simple, Speedy, Secure, and Serverless Link Shortener with Analytics, Running Entirely on Cloudflare.
 
 hero:
-  name: Sink
+  name: Zink
   text: Simple / Speedy / Secure
   tagline: A Simple, Speedy, Secure, and Serverless Link Shortener with Analytics, Running Entirely on Cloudflare.
   actions:

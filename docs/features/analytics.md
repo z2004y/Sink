@@ -17,7 +17,7 @@ The dataset defaults to `sink`. For a custom dataset, set `DEPLOY_ANALYTICS_DATA
 
 Under **Settings → Bindings**, add an Analytics Engine dataset named `sink` with the variable name `ANALYTICS`. If you choose another dataset, set `NUXT_DATASET` to match.
 
-Without an `ANALYTICS_SQL` binding, Sink queries the Cloudflare SQL API over HTTPS. Set both runtime variables.
+Without an `ANALYTICS_SQL` binding, Zink queries the Cloudflare SQL API over HTTPS. Set both runtime variables.
 
 1. **Account ID** — set `NUXT_CF_ACCOUNT_ID` to the Cloudflare account that hosts this app (Dashboard sidebar → account name, or the URL after you log in)
 
@@ -36,11 +36,11 @@ To hide detected bots from stats and [click webhooks](/configuration/webhooks), 
 
 ## UTM attribution
 
-Share `/event?utm_source=wechat&utm_campaign=spring` and `/event?utm_source=xhs&utm_campaign=spring` to compare two posters for the same event. Sink reads these two parameters from the incoming short link even when query forwarding is off. Tags on the destination URL do not count. Click webhooks are unchanged.
+Share `/event?utm_source=wechat&utm_campaign=spring` and `/event?utm_source=xhs&utm_campaign=spring` to compare two posters for the same event. Zink reads these two parameters from the incoming short link even when query forwarding is off. Tags on the destination URL do not count. Click webhooks are unchanged.
 
 In **UTM Source** or **UTM Campaign**, select a value to filter the dashboard. Combine both filters, share the resulting dashboard URL, or clear each filter separately. **(None)** includes untagged visits and visits recorded before tracking began.
 
-Sink uses the first occurrence of each parameter, removes control characters, trims whitespace, and keeps up to 128 UTF-16 code units per value. Matching is case-sensitive and treats commas as part of the value.
+Zink uses the first occurrence of each parameter, removes control characters, trims whitespace, and keeps up to 128 UTF-16 code units per value. Matching is case-sensitive and treats commas as part of the value.
 
 ## Near-realtime page
 

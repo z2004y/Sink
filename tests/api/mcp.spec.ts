@@ -163,7 +163,7 @@ describe('/api/mcp handshake', () => {
 
     const payload = await readEnvelope(response)
     expect(payload.result?.protocolVersion).toBe(PROTOCOL_VERSION)
-    expect(payload.result?.serverInfo.name).toBe('sink')
+    expect(payload.result?.serverInfo.name).toBe('zink')
     expect(payload.result?.capabilities.tools).toBeDefined()
     expect(typeof payload.result?.instructions).toBe('string')
   })
@@ -174,7 +174,7 @@ describe('/api/mcp handshake', () => {
 
     const payload = await readEnvelope(response)
     expect(payload.result?.protocolVersion).toBe(version)
-    expect(payload.result?.serverInfo.name).toBe('sink')
+    expect(payload.result?.serverInfo.name).toBe('zink')
   })
 
   it('answers ping', async () => {

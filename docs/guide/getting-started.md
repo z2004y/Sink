@@ -1,15 +1,15 @@
 ---
 title: Getting Started
-description: Prepare Cloudflare resources, deploy Sink, and create your first short link.
+description: Prepare Cloudflare resources, deploy Zink, and create your first short link.
 ---
 
 # Getting Started
 
-Sink is a self-hosted short-link app with visit analytics. It runs on Cloudflare (no VPS required).
+Zink is a self-hosted short-link app with visit analytics. It runs on Cloudflare (no VPS required).
 
-## 1. Fork Sink
+## 1. Fork Zink
 
-Create a [fork of the Sink repository](https://github.com/miantiao-me/Sink/fork) in your GitHub account.
+Create a [fork of the Zink repository](https://github.com/z2004y/Sink/fork) in your GitHub account.
 
 ## 2. Choose where to deploy
 
@@ -20,7 +20,7 @@ Both use Git: Cloudflare builds from your fork and publishes the app.
 
 ## 3. Create Cloudflare resources
 
-In the [Cloudflare dashboard](https://dash.cloudflare.com/), create the services Sink will use. Later you will **bind** them to the project — binding connects a specific resource to Sink under a designated name.
+In the [Cloudflare dashboard](https://dash.cloudflare.com/), create the services Zink will use. Later you will **bind** them to the project — binding connects a specific resource to Zink under a designated name.
 
 | Binding name | Cloudflare product       | Required?   | Description                         |
 | ------------ | ------------------------ | ----------- | ----------------------------------- |
@@ -41,7 +41,7 @@ Follow the Workers or Pages guide to connect the fork, add bindings, and set var
 ::: warning Set `NUXT_SITE_TOKEN` yourself
 This is your **dashboard login password** and the password used by API tools. Use a long random string (at least 8 characters, no whitespace) and keep it stable — changing it signs everyone out.
 
-If you skip it, Sink may invent a random password at build time that can change on the next deploy, and you will not be able to log in reliably.
+If you skip it, Zink may invent a random password at build time that can change on the next deploy, and you will not be able to log in reliably.
 :::
 
 Other settings: [configuration reference](/configuration/).
